@@ -1,0 +1,21 @@
+class Solution {
+public:
+    vector<int> arrayChange(vector<int>& nums, vector<vector<int>>& op) {
+        unordered_map<int,int>mp;
+        for(int i=0;i<nums.size();i++){
+            mp[nums[i]]=i;
+        }
+
+        for(int i=0;i<op.size();i++){
+            mp[op[i][1]]=mp[op[i][0]];
+            mp.erase(op[i][0]);
+        }
+
+        vector<int>ans(nums.size());
+
+        for(auto p:mp){
+            ans[p.second]=p.first;
+        }
+        return ans;
+    }
+};
