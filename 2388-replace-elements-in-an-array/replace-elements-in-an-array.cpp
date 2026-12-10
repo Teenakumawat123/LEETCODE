@@ -11,8 +11,6 @@ public:
             mp.erase(op[i][0]);
         }
 
-        // vector<int>ans(nums.size());
-
         for(auto p:mp){
             nums[p.second]=p.first;
         }
