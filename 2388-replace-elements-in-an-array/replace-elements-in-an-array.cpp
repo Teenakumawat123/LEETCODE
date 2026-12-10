@@ -11,11 +11,11 @@ public:
             mp.erase(op[i][0]);
         }
 
-        vector<int>ans(nums.size());
+        // vector<int>ans(nums.size());
 
         for(auto p:mp){
-            ans[p.second]=p.first;
+            nums[p.second]=p.first;
         }
-        return ans;
+        return nums;
     }
 };
