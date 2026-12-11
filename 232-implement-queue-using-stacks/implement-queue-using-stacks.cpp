@@ -1,37 +1,47 @@
 class MyQueue {
 public:
-stack<int>st;
-stack<int>h;
+    stack<int> s1;
+    stack<int> s2;
     MyQueue() {
-        
+
     }
-    
+
     void push(int x) {
-       if(st.size()==0) {st.push(x); return;}
-        while(st.size()>0){
-            h.push(st.top());
-            st.pop();
-        }
-        st.push(x);
-        while(h.size()>0){
-            st.push(h.top());
-            h.pop();
-        }
+        s1.push(x);
     }
-    
+
     int pop() {
-       int x=st.top();
-       st.pop();
-       return x;
+        if(s1.size()==0) return -1;
+        while(s1.size()!=1){
+            s2.push(s1.top());
+            s1.pop();
+        }
+        int ele=s1.top();
+        s1.pop();
+        while(s2.size()!=0){
+            s1.push(s2.top());
+            s2.pop();
+        }
+        return ele;
     }
-    
+
     int peek() {
-         return st.top();
+        if(s1.size()==0) return -1;
+        while(s1.size()!=1){
+            s2.push(s1.top());
+            s1.pop();
+        }
+        int ele=s1.top();
+        while(s2.size()!=0){
+            s1.push(s2.top());
+            s2.pop();
+        }
+        return ele;
     }
-    
+
     bool empty() {
-        if(st.size()==0) return true;
-        else return false ;
+        if(s1.size()==0) return true;
+        else return false;
     }
 };
 
