@@ -7,17 +7,12 @@ public:
                 mp[x]=1;//on
             }
             else{
-                if(mp[x]==1){
-                    mp[x]=0;
-                }
-                else{
-                    mp[x]=1;
-                }
+                mp[x]=(mp[x]==1?0:1);
             }
         }
         vector<int>ans;
         for(auto x:mp){
-            if(x.second==1) ans.push_back(x.first);
+            if(x.second) ans.push_back(x.first);
         }
         return ans;
     }
