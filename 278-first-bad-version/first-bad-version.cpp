@@ -8,7 +8,7 @@ public:
         int r=n;
         while(l<=r){
             int m=l+(r-l)/2;
-            if(isBadVersion(m) && isBadVersion(m-1)==0) return m;
+            if(isBadVersion(m) && !isBadVersion(m-1)) return m;
             else if(!isBadVersion(m)) l=m+1;
             else r=m-1;
         }
